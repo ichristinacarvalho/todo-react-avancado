@@ -2,7 +2,7 @@
 
 ![Prévia do Todo React Avançado](src/assets/preview.png)
 
-=> <a href="[https://ichristinacarvalho.github.io/todo-react-avancado/](https://ichristinacarvalho.github.io/todo-react-avancado/)">Acesse o site</a>
+=> [Acesse o site](https://ichristinacarvalho.github.io/todo-react-avancado/)
 
 Bem-vindo ao repositório do **Todo React Avançado**, uma aplicação de gerenciamento de tarefas desenvolvida em **React** com foco em organização de código, gerenciamento de estado global via **Context API**, **custom hooks** e componentização limpa.
 
