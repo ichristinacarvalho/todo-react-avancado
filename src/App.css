@@ -1,0 +1,250 @@
+/* Paleta: Verde Esmeralda (#2CE59B) e Vermelho/Rosa (#FF3B6B) */
+:root {
+  --bg-pagina: #121417;
+  --bg-card: #1b1e23;
+  --bg-item: #242830;
+  --borda: #323741;
+  --texto-principal: #f3f4f6;
+  --texto-secundario: #9ca3af;
+  --cor-verde: #2ce59b;
+  --cor-vermelho: #ff3b6b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-pagina);
+  color: var(--texto-principal);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* Centralização (Mobile First) */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem 0.75rem;
+}
+
+/* Container Principal (Mobile First) */
+.todo-container {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.todo-container h1 {
+  text-align: center;
+  font-size: 1.65rem;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(90deg, var(--cor-verde), var(--cor-vermelho));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Formulário em coluna no celular (TodoForm) */
+.todo-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.todo-container input[type="text"] {
+  width: 100%;
+  background-color: var(--bg-item);
+  border: 1px solid var(--borda);
+  color: var(--texto-principal);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.todo-container input[type="text"]:focus {
+  border-color: var(--cor-verde);
+}
+
+.todo-container form button {
+  width: 100%;
+  background-color: var(--cor-verde);
+  color: #0d1f17;
+  border: none;
+  padding: 0.8rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.todo-container form button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Filtros com quebra de linha segura (TodoFilters) */
+.todo-container > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.todo-container > div button {
+  background-color: var(--bg-item);
+  color: var(--texto-secundario);
+  border: 1px solid var(--borda);
+  padding: 0.45rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.todo-container > div button:hover {
+  border-color: var(--cor-verde);
+  color: var(--texto-principal);
+}
+
+/* Destaque do filtro selecionado */
+.todo-container > div button.ativo {
+  background-color: var(--cor-verde);
+  border-color: var(--cor-verde);
+  color: #0d1f17;
+}
+
+/* Lista de Tarefas */
+.todo-container ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.todo-container li {
+  background-color: var(--bg-item);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--cor-verde);
+  padding: 0.75rem 0.85rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  transition: transform 0.15s ease;
+}
+
+.todo-container li:hover {
+  transform: translateX(3px);
+}
+
+/* Checkbox verde estilizado */
+.todo-container li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cor-verde);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-container li span {
+  flex: 1;
+  font-size: 0.9rem;
+  text-align: left;
+  word-break: break-word;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Texto riscado na tarefa concluída */
+.todo-container li span.concluida {
+  text-decoration: line-through;
+  color: var(--texto-secundario);
+  opacity: 0.65;
+}
+
+/* Botão Remover em Vermelho */
+.todo-container li button {
+  background-color: rgba(255, 59, 107, 0.15);
+  color: var(--cor-vermelho);
+  border: 1px solid var(--cor-vermelho);
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.todo-container li button:hover {
+  background-color: var(--cor-vermelho);
+  color: #ffffff;
+}
+
+/* Desktop / Telas maiores (min-width: 500px) */
+@media (min-width: 500px) {
+  #root {
+    padding: 4rem 1rem;
+  }
+
+  .todo-container {
+    padding: 2rem;
+  }
+
+  .todo-container h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .todo-container form {
+    flex-direction: row;
+  }
+
+  .todo-container input[type="text"] {
+    width: auto;
+    flex: 1;
+  }
+
+  .todo-container form button {
+    width: auto;
+    font-size: 0.9rem;
+  }
+
+  .todo-container > div {
+    margin-bottom: 1.5rem;
+  }
+
+  .todo-container > div button {
+    padding: 0.45rem 1rem;
+  }
+
+  .todo-container li {
+    padding: 0.85rem 1rem;
+    gap: 0.85rem;
+  }
+
+  .todo-container li span {
+    font-size: 0.95rem;
+  }
+
+  .todo-container li button {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
